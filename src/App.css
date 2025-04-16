@@ -1,0 +1,43 @@
+
+@font-face {
+  font-family: "myfont";
+  src: url("./components/sgkara.woff") format('woff');
+}     
+
+div {
+font-family: myfont ;
+}  
+.scroll-container { 
+  overflow-y: scroll; 
+  
+} 
+
+.scroll-container::-webkit-scrollbar { 
+  width: 6px; 
+  /* padding : 30px; */
+  border-radius: 100px;
+} 
+
+.scroll-container::-webkit-scrollbar-track { 
+  background: #f1f1f1; 
+  margin-top: 47px;
+} 
+
+.scroll-container::-webkit-scrollbar-thumb { 
+  background: #888; 
+  border-radius: 9px;
+  height: 20px;
+} 
+
+.scroll-container::-webkit-scrollbar-thumb:hover { 
+  background: #555; 
+
+} 
+
+.scroll-container::-webkit-scrollbar-button { 
+  display: none; 
+} 
+.thead{
+  top: -1;
+  position: sticky;
+}
