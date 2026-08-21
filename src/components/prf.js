@@ -1,76 +1,167 @@
-import React from 'react'
-import Sidebar from './sidebar'
+import React from 'react';
+import Sidebar from './sidebar';
 import LogoutButton from './logout';
-import { FaAd, FaAffiliatetheme, FaBahai, FaMercury, FaMoon, FaSun, FaThemeco } from 'react-icons/fa';
 import axios from 'axios';
+import { FaUser, FaLock, FaSave } from 'react-icons/fa';
 
 export default function Prf() {
-    if(!localStorage.username){
-        window.location="../../auth"
-    }
-    var username = localStorage.username;
-    async function handleedit(e){
-        e.preventDefault();
-        if(e.target[0].value == e.target[1].value){
-            var a = (await axios.get(`http://localhost:8184/users/?username=${localStorage.username}`)).data
-            var id = a[0].id
-            axios.patch(`http://localhost:8184/users/${id}`,{password:e.target[0].value})
-            e.target[0].value = ""
-            e.target[1].value = ""
-            alert("موفق")
-            window.location="../../profile"
-        }
-        else{
-            alert("پسورد همخوانی ندارد")
-        }
+  if (!localStorage.username) {
+    window.location = '../../auth';
+  }
+  var username = localStorage.username;
 
+  async function handleedit(e) {
+    e.preventDefault();
+    if (e.target[0].value === e.target[1].value) {
+      var a = (await axios.get(`http://localhost:8184/users/?username=${localStorage.username}`)).data;
+      var id = a[0].id;
+      axios.patch(`http://localhost:8184/users/${id}`, { password: e.target[0].value });
+      e.target[0].value = '';
+      e.target[1].value = '';
+      alert('رمز عبور با موفقیت تغییر کرد');
+    } else {
+      alert('پسورد همخوانی ندارد');
     }
-    function changeTheme(){
-        if(localStorage.theme == "light"){
-            localStorage.setItem("theme","dark")
-        }
-        else{
-            localStorage.setItem("theme","light")
-        }
-        window.location = "../profile"
-    }
+  }
+
   return (
-    <div className='container' >
-      <div className='row ' style={{direction:"rtl"}} >
-        <Sidebar/>
-        <div id='mainpage' className='col-md-9 border mt-3 border-success text-success pb-5 ' style={{"borderRadius":"9px"}}>
-            <div className='w-100 d-flex justify-content-end p-5'>
-                <LogoutButton/>
-                <div className='me-1'>
-                    \
-                
-                {localStorage.theme == "light"?<FaMoon onClick={()=>changeTheme()} style={{width:"25px",height:"25px"}}/> : <FaSun onClick={()=>changeTheme()}  style={{width:"25px",height:"25px"}}/>}
-                
-                </div>
-            </div>
-                            
-            <div className='w-100 d-flex justify-content-center'>   
-                <div className='mt-5'>
-                    <h5>نام کاربری</h5>
-                    <h5>{username}</h5>
-                    <div className='mt-4'>
-                        <h4>تغییر رمز عبور</h4>
-                        <div className='d-flex justify-content-center mt-2 border border-success' style={{"borderRadius":"8px"}}>
-                            <form onSubmit={(e)=>{handleedit(e)}} className='form-gorup p-4'>
-                                <label>رمز عبور جدید</label>
-                                <input type='password' className={`border border-secondary form-control bg-${localStorage.theme} text-success`} style={{"border":"solid 1px whitesmoke"}} />
+    <div style={{ minHeight: '100vh', background: '#0a0e1a', display: 'flex', direction: 'rtl' }}>
+      <Sidebar />
+      <div style={{ flex: 1, marginRight: 260, padding: '24px 32px' }}>
+        <div className="fade-in" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
+          <div>
+            <h1 style={{ color: '#f1f5f9', fontSize: '1.5rem', fontWeight: 700, marginBottom: 4 }}>پروفایل</h1>
+            <p style={{ color: '#64748b', fontSize: '0.85rem' }}>مدیریت حساب کاربری</p>
+          </div>
+          <LogoutButton />
+        </div>
 
-                                <label className='mt-3'>تکرار رمز عبور</label>
-                                <input type="password" className={`border border-secondary form-control bg-${localStorage.theme} text-success`} style={{"border":"solid 1px whitesmoke"}} />
-
-                                <button className='btn btn-success w-100 mt-3'>ثبت</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, maxWidth: 700 }}>
+          {/* User Info */}
+          <div className="fade-in" style={{
+            background: '#1a1f2e',
+            border: '1px solid rgba(255,255,255,0.06)',
+            borderRadius: '16px',
+            padding: '28px',
+            animationDelay: '0.1s',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 24 }}>
+              <div style={{
+                width: 52,
+                height: 52,
+                borderRadius: '14px',
+                background: 'linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.05))',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
+                <FaUser size={22} color="#f59e0b" />
+              </div>
+              <div>
+                <div style={{ color: '#64748b', fontSize: '0.75rem', marginBottom: 2 }}>نام کاربری</div>
+                <div style={{ color: '#f1f5f9', fontSize: '1.1rem', fontWeight: 600 }}>{username}</div>
+              </div>
             </div>
+
+            <div style={{
+              background: 'rgba(255,255,255,0.02)',
+              borderRadius: '10px',
+              padding: '14px',
+            }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 12 }}>
+                <span style={{ color: '#64748b', fontSize: '0.8rem' }}>وضعیت حساب</span>
+                <span className="badge-dark badge-success">فعال</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span style={{ color: '#64748b', fontSize: '0.8rem' }}>نوع دسترسی</span>
+                <span style={{ color: '#f1f5f9', fontSize: '0.8rem' }}>دانش‌آموز</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Change Password */}
+          <div className="fade-in" style={{
+            background: '#1a1f2e',
+            border: '1px solid rgba(255,255,255,0.06)',
+            borderRadius: '16px',
+            padding: '28px',
+            animationDelay: '0.2s',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
+              <FaLock size={16} color="#6366f1" />
+              <h3 style={{ color: '#f1f5f9', fontSize: '1rem', fontWeight: 600 }}>تغییر رمز عبور</h3>
+            </div>
+
+            <form onSubmit={(e) => handleedit(e)}>
+              <div style={{ marginBottom: 16 }}>
+                <label style={{ display: 'block', color: '#94a3b8', fontSize: '0.8rem', marginBottom: 6 }}>رمز عبور جدید</label>
+                <input
+                  type="password"
+                  required
+                  style={{
+                    width: '100%',
+                    background: '#161b2e',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    borderRadius: '10px',
+                    padding: '12px 14px',
+                    color: '#f1f5f9',
+                    fontSize: '0.9rem',
+                    fontFamily: 'Vazirmatn, sans-serif',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                  }}
+                  onFocus={(e) => { e.target.style.borderColor = '#6366f1'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.1)'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.06)'; e.target.style.boxShadow = 'none'; }}
+                />
+              </div>
+              <div style={{ marginBottom: 20 }}>
+                <label style={{ display: 'block', color: '#94a3b8', fontSize: '0.8rem', marginBottom: 6 }}>تکرار رمز عبور</label>
+                <input
+                  type="password"
+                  required
+                  style={{
+                    width: '100%',
+                    background: '#161b2e',
+                    border: '1px solid rgba(255,255,255,0.06)',
+                    borderRadius: '10px',
+                    padding: '12px 14px',
+                    color: '#f1f5f9',
+                    fontSize: '0.9rem',
+                    fontFamily: 'Vazirmatn, sans-serif',
+                    outline: 'none',
+                    boxSizing: 'border-box',
+                  }}
+                  onFocus={(e) => { e.target.style.borderColor = '#6366f1'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,0.1)'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.06)'; e.target.style.boxShadow = 'none'; }}
+                />
+              </div>
+              <button
+                type="submit"
+                style={{
+                  width: '100%',
+                  background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '12px',
+                  fontWeight: 600,
+                  fontSize: '0.9rem',
+                  fontFamily: 'Vazirmatn, sans-serif',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 8,
+                  transition: 'all 150ms ease',
+                }}
+              >
+                <FaSave size={14} />
+                ثبت تغییرات
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
-  )
+  );
 }
