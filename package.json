@@ -29,8 +29,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "db": "node server.js",
-    "dev": "concurrently \"npm start\" \"npm run db\"",
-    "site": "concurrently \"npm run db\" \"npm start\""
+    "dev": "concurrently \"npm start\" \"npm run db\""
   },
   "eslintConfig": {
     "extends": [
