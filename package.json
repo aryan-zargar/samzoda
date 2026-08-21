@@ -31,7 +31,8 @@
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "db": "json-server --watch data/_db.json --port 8184",
-    "dev": "concurrently \"npm start\" \"npm run db\""
+    "dev": "concurrently \"npm start\" \"npm run db\"",
+    "site": "concurrently \"npm run db\" \"npm start\""
   },
   "eslintConfig": {
     "extends": [
