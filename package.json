@@ -28,11 +28,8 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
     "db": "json-server --watch data/_db.json --port 8184",
-    "dev": "concurrently \"npm start\" \"npm run db\"",
-    "site": "concurrently \"npm run db\" \"npm start\""
+    "dev": "concurrently \"npm start\" \"npm run db\""
   },
   "eslintConfig": {
     "extends": [
