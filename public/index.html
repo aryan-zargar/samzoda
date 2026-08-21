@@ -1,46 +1,19 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
+    <meta name="theme-color" content="#0a0e1a" />
+    <meta name="description" content="سمزدا - سامانه مدیریت زمان دانش آموزشی" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <!-- <link href="./bootstrap.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous"> -->
-    <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet"> -->
-    <title>Sam Zoda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <title>سمزدا | مدیریت زمان</title>
   </head>
-  <body id="bp" onload="looktheme()" onchange="looktheme()" onclick="looktheme();"  style='font-family: Rubik, sans-serif;' >    <div id="root"></div>
-    <script>
-      function looktheme(){
-        var element = document.getElementById("bp")
-        element.className = `bg-${localStorage.theme}`
-        // alert(localStorage.theme)
-        if(localStorage.theme == 'light'){
-          // alert('here')
-          // document.getElementById('bp').style.backgroundColor = 'red'
-          // alert(document.getElementById('bp').style.backgroundColor)
-        }
-      }
-    </script>
+  <body id="bp" style="margin:0; padding:0; background:#0a0e1a;">
+    <div id="root"></div>
   </body>
 </html>
